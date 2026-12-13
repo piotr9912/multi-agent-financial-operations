@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meridian · Financial operations</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#c6f176" />
+          <path
+            d="M7 23V10l9 10 9-10v13"
+            stroke="#142635"
+            stroke-width="3"
+            fill="none"
+          /></svg
+        ><strong>Meridian</strong><span>Financial operations</span
+        ><label
+          >Acting as
+          <select id="actor">
+            <option>Maya Chen</option>
+            <option>Anna Nowak</option>
+            <option>Leon Park</option>
+          </select></label
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="row heading">
+        <div>
+          <small>CASH OPERATIONS / CONTROL DESK</small>
+          <h1>Reconciliation review</h1>
+        </div>
+        <div class="actions">
+          <button id="refresh">Refresh</button
+          ><button id="new" class="primary">＋ New analysis</button>
+        </div>
+      </div>
+      <section id="setup" hidden>
+        <div class="row">
+          <h2>Run analysis</h2>
+          <button id="cancel">Close</button>
+        </div>
+        <p>
+          Leave both files empty to run the synthetic demo. For new data, choose
+          two UTF-8 CSV files with account,reference,currency,date,amount.
+        </p>
+        <div class="actions">
+          <label
+            >Bank statement<input id="bank" type="file" accept=".csv" /></label
+          ><label
+            >Cash ledger<input id="ledger" type="file" accept=".csv"
+          /></label>
+        </div>
+        <p>
+          <label
+            ><input id="cloud" type="checkbox" disabled /> Send category counts,
+            priority counts and standard checks to OpenAI for this run. Up to
+            two paid requests.</label
+          >
+        </p>
+        <p id="config"></p>
+        <button id="run" class="primary">Run analysis →</button>
+      </section>
+      <p role="status" id="status">Opening the desk…</p>
+      <div id="desk" hidden>
+        <div class="row">
+          <select id="runs" aria-label="Recent reports"></select>
+          <div id="state"></div>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div class="layout">
+          <div>
+            <section class="queue">
+              <div class="row pad">
+                <h2>Case queue</h2>
+                <select id="filter" aria-label="Filter priority">
+                  <option>Exceptions</option>
+                  <option>P1</option>
+                  <option>P2</option>
+                  <option>P3</option>
+                  <option>Clear</option>
+                  <option>All</option>
+                </select>
+              </div>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Priority</th>
+                      <th>Reference</th>
+                      <th>Finding</th>
+                      <th>Bank − ledger</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cases"></tbody>
+                </table>
+              </div>
+              <div class="row pad">
+                <span id="range"></span>
+                <div>
+                  <button id="back">‹</button> <button id="next">›</button>
+                </div>
+              </div>
+            </section>
+            <section>
+              <h2>Currency controls</h2>
+              <div id="totals"></div>
+            </section>
+            <section>
+              <div class="row">
+                <h2>Management report</h2>
+                <button id="download">Export JSON ↓</button>
+              </div>
+              <p id="summary"></p>
+              <p id="draft"></p>
+              <div id="history"></div>
+            </section>
+          </div>
+          <aside>
+            <section class="review">
+              <small>HUMAN REVIEW</small>
+              <h2 id="title"></h2>
+              <p id="hint"></p>
+              <div id="decision">
+                <textarea
+                  id="note"
+                  placeholder="Explain your decision or revision"
+                  aria-label="Review note"
+                  maxlength="500"
+                ></textarea>
+                <div class="actions">
+                  <button id="return">Return</button
+                  ><button id="approve" class="primary">Approve report</button>
+                </div>
+              </div>
+            </section>
+            <section>
+              <h2>Agent activity</h2>
+              <div id="agents"></div>
+              <details>
+                <summary>Full execution trace</summary>
+                <ol id="trace"></ol>
+              </details>
+            </section>
+          </aside>
+        </div>
+      </div>
+      <footer>
+        Local portfolio demo · Simulated identities · Report approval never
+        initiates a payment.
+      </footer>
+    </main>
+    <dialog id="detail">
+      <div class="row">
+        <small id="ref"></small><button id="close">Close</button>
+      </div>
+      <div id="evidence"></div>
+    </dialog>
+    <script src="/static/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+*
+!requirements*.txt
+!ops/
+!ops/*.py
+!ops/playbooks.json
+!ops/static/
+!ops/static/*
+!samples/
+!samples/bank.csv
+!samples/ledger.csv
+**/__pycache__/

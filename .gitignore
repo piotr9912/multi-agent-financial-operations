@@ -1,0 +1,10 @@
+.venv/
+.env*
+__pycache__/
+*.pyc
+.ruff_cache/
+*.sqlite3*
+*.csv
+!samples/bank.csv
+!samples/ledger.csv
+meridian-*.json

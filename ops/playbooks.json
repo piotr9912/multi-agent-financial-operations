@@ -1,0 +1,8 @@
+{
+ "Repeated key": ["Compare all source lines for a split settlement before treating this as a duplicate.", "Request the allocation schedule and reconcile each leg."],
+ "Bank only": ["Check bank advice against the pending booking queue.", "Request the supporting charge notice from cash operations."],
+ "Ledger only": ["Check the payment acknowledgement and statement cutoff.", "Confirm the bank account and settlement window with treasury."],
+ "Amount": ["Compare gross and net amounts and check the fee schedule.", "Inspect the original confirmation for a partial settlement."],
+ "Date": ["Check the value date and relevant holiday calendar.", "Confirm booking cutoffs with the custodian."],
+ "Amount + date": ["Reconcile both dates and amounts to the original confirmation.", "Check for a late partial settlement against the allocation schedule."]
+}
